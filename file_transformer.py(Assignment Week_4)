@@ -1,0 +1,91 @@
+#Question: File Read & Write Challenge 🖋️: Create a program that reads a file and writes a modified version to a new file.
+
+#with open("input.txt", "w") as file:
+    #print(file.read())
+
+#file = open("input.txt", "w")
+
+#file.write("Python is an amazin Programming language. It is easy to learn. We are learning file and it is fun! The is fun;Keep going!")
+#file.write("Soon enough we will be certified. Ready to take on this brave new world with our coding skills")
+#file.write("Cannot wait for this to happen! And soon afterwards God opens amazing doors!")
+
+#file =open("input.txt", "r")
+#content = file.read()
+
+#print("file content:")
+#print(content)
+
+# Step 1: Read the contents of a file
+with open("input.txt", "r") as file:
+    content = file.read()
+
+print("File content:")
+print(content)
+
+#Step 2: Open the input file for reading
+with open("input.txt", "r") as file:
+    content = file.read()
+
+ #Modify the Content : Make it uppercase
+modified_content = content.upper()
+
+#Open anothe file for writing the modified Content; That is; the content in uppercase
+
+with open("output.txt", "w") as file:
+    file.write(modified_content)
+
+    print("Everything has gone according to plan. File successfully Modified")
+'''
+#Step 3: Count the number of words in the file
+#Split text into words
+words = content.split()
+
+#Count how many words
+word_count = len(words)
+
+print("Number of words in the file:", word_count)
+'''
+
+# Split the text into words
+
+words = content.split()
+# Count how many words
+word_count = len(words)
+print("Number of words in the file:", word_count)
+
+# Step 4: Write the modified content + word count to output.txt
+with open("output.txt", "w") as file:
+    file.write(modified_content)              # Write uppercase text
+    file.write("\n\nWord Count: " + str(word_count))  # Add word count at the end
+
+    print("Everything has gone accordingly!")
+
+#Step 5: Ask the user for the filename
+try:
+    #Ask user for file name
+    FileName = input("Enter name of file:")
+    #Try opening the file
+    with open("FileName", "r") as file:
+        content = file.read()
+        print("File content:")
+        print(content)
+
+    #Modify the content
+    modified_content = content.upper()
+
+    #Count the number of words
+    words = content.split()
+    word_count = len(words)
+
+    #Write results in Output.txt
+    with open("output.txt", "w") as file:
+        file.write(modified_content)
+        file.write("\n\nWord Count: " + str(word_count))
+    
+    print("Everything is securely executed. No errors")
+
+except FileNotFoundError:
+    print("File not found")
+except   Exception as e:
+    print("❌ An unexpected error occurred:")
+    
